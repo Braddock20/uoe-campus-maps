@@ -129,6 +129,15 @@ BUILDING_LABEL = {
 }
 
 
+def building_levels(tags):
+    """Store the storey count as a number so the 3D extrusion can multiply it."""
+    raw = str(tags.get("building:levels", "")).strip()
+    try:
+        return max(1, int(float(raw)))
+    except (TypeError, ValueError):
+        return 1
+
+
 def building_label(tags):
     """Descriptive label for a building OSM leaves unnamed.
 
@@ -195,7 +204,7 @@ def main():
         feats.append({"type":"Feature","id":wid,"properties":{
             "osm_id":wid,"osm_type":"way","name":tags.get("name",""),
             "label": tags.get("name","") or building_label(tags),
-            "building":tags["building"],"levels":tags.get("building:levels",""),
+            "building":tags["building"],"levels":building_levels(tags),
             "use":tags.get("building:use",""),"amenity":tags.get("amenity",""),
             "campus": 1 if way_in_campus(refs) else 0,
             "source":"OpenStreetMap"},

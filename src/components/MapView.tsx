@@ -117,7 +117,9 @@ export default function MapView(props: MapViewProps) {
           id: "poi-labels", type: "symbol", source: "pois",
           minzoom: 15,
           layout: {
-            "text-field": ["get", "name"],
+            // Unnamed OpenStreetMap places still get a descriptive label
+            // ("Hostel", "Fuel station") instead of an empty name.
+            "text-field": ["case", ["==", ["get", "name"], ""], ["get", "label"], ["get", "name"]],
             "text-font": ["Noto Sans Regular"],
             "text-size": 11,
             "text-offset": [0, 1.3],
