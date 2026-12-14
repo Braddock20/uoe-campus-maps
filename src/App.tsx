@@ -416,13 +416,11 @@ export default function App() {
         <div className="status">{status}</div>
         <div className="notice"><b>Data status</b><br/>
           Campus buildings, paths and the boundary are real OpenStreetMap geometry (ODbL).
-          Individual buildings are not yet named in OSM, so labels like "Student Hostel A" are
+          Buildings are not yet named in OSM, so labels like "Student Hostel A" are
           descriptive placeholders pending the field survey in
           <code>public/data/survey-worksheet.csv</code>.
-          Walking routes come from a public Valhalla demo server and follow public OSM footpaths,
-          not a surveyed campus routing graph.
-          The official School and Department list comes from uoeld.ac.ke; those units are
-          listed below without a map marker until their position is surveyed.</div>
+          Routes come from a public Valhalla demo server and follow public OSM footpaths,
+          not a surveyed campus routing graph.</div>
         <footer>Map data © OpenStreetMap contributors · Base tiles: OSM standard tile server · Search: Nominatim · Routing: Valhalla (public demo services)</footer>
       </aside>
       <div className="map-wrap"><div ref={mapNode} className="map" /><div className="map-hint">University of Eldoret · Main campus, Chepkoilel · Zoom and explore</div></div>

@@ -147,6 +147,16 @@ def main():
         page.wait_for_timeout(6000)
         n_results = page.locator(".result").count()
         check("search returned results", n_results > 0, f"{n_results} results")
+        # regression: the results panel must not be collapsed by flex shrink
+        box = page.evaluate(
+            """() => {
+                const r = document.querySelector('.results');
+                if (!r) return null;
+                const b = r.getBoundingClientRect();
+                return {h: Math.round(b.height), scrollH: r.scrollHeight};
+            }"""
+        )
+        check("results panel not collapsed", box and box["h"] >= 20, json.dumps(box))
         first = page.locator(".result").first
         first_text = first.inner_text()
         check("result contains a place name", len(first_text.strip()) > 0, first_text[:120])
