@@ -1,0 +1,406 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uoe-main-campus",
+        "name": "University of Eldoret - Main Campus, Chepkoilel",
+        "category": "Campus",
+        "description": "Main University of Eldoret campus (Chepkoilel site). Boundary mapped in OpenStreetMap as way 171569878 (Wikidata Q7895375), approx. 1.04 km2. Building names and entrances still require a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "171569878",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.306707,
+          0.574191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-a",
+        "name": "Student Hostel A",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051339 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051339",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.304802,
+          0.576246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-b",
+        "name": "Student Hostel B",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051340 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051340",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.305357,
+          0.576352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-c",
+        "name": "Student Hostel C",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051338 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051338",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.30503,
+          0.576556
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-d",
+        "name": "Student Hostel D",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051337 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051337",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.304553,
+          0.576565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-e",
+        "name": "Student Hostel E",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051341 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051341",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.30565,
+          0.576583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-f",
+        "name": "Student Hostel F",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051342 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051342",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.305202,
+          0.577463
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-g",
+        "name": "Student Hostel G",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051347 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051347",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.304805,
+          0.577789
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "hostel-h",
+        "name": "Student Hostel H",
+        "category": "Hostel",
+        "description": "Residential hostel block. OpenStreetMap way 295051353 (building=yes, tourism=hostel). The block is not named in OpenStreetMap; the official block name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051353",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.305485,
+          0.57792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-a",
+        "name": "Campus Building A",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051329 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051329",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.30348,
+          0.571064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-b",
+        "name": "Campus Building B",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051328 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051328",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.303623,
+          0.571084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-c",
+        "name": "Campus Building C",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051330 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051330",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.304623,
+          0.571085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-d",
+        "name": "Campus Building D",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051331 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051331",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.303917,
+          0.571541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-e",
+        "name": "Campus Building E",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051327 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051327",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.303322,
+          0.571663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-f",
+        "name": "Campus Building F",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051332 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051332",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.30366,
+          0.571899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-g",
+        "name": "Campus Building G",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051333 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051333",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.303907,
+          0.571946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "building-h",
+        "name": "Campus Building H",
+        "category": "Campus Building",
+        "description": "Building inside the campus boundary. OpenStreetMap way 295051334 (building=yes). Not named in OpenStreetMap; official name, use and entrance are pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051334",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.303764,
+          0.572358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "clinic-0",
+        "name": "Campus Health Centre",
+        "category": "Health",
+        "description": "Health facility inside the campus boundary. OpenStreetMap way 295051345 (amenity=clinic). The official UoE name is pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "295051345",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.305522,
+          0.577198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uoe-elgeyo-road",
+        "name": "University of Eldoret - Elgeyo Road Site",
+        "category": "Campus",
+        "description": "Secondary University of Eldoret site on Elgeyo Road, Eldoret. OpenStreetMap way 800301968 (amenity=university). Building layout pending a field survey.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "800301968",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.276445,
+          0.520725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eldoret-arboretum",
+        "name": "Eldoret Arboretum",
+        "category": "Landscape",
+        "description": "Eldoret Arboretum - garden/arboretum, 15.8 ha. OpenStreetMap way 1497127518 lists the operator as \"County Gorverment of Uasin Gishu\". It sits south-west of the main campus, outside the campus boundary.",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "1497127518",
+        "verified": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.285056,
+          0.530211
+        ]
+      }
+    }
+  ],
+  "notice": "Generated from OpenStreetMap (ODbL). Coordinates are real surveyed OSM geometry; labels for unnamed elements are descriptive placeholders pending the field survey in survey-worksheet.csv."
+}

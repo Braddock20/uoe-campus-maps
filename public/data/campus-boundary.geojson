@@ -1,0 +1,97 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "uoe-campus-boundary",
+        "name": "University of Eldoret - Main Campus, Chepkoilel",
+        "source": "OpenStreetMap",
+        "osm_type": "way",
+        "osm_id": "171569878",
+        "wikidata": "Q7895375",
+        "area_km2": 1.038
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.30844,
+              0.584353
+            ],
+            [
+              35.305314,
+              0.583956
+            ],
+            [
+              35.304794,
+              0.5815
+            ],
+            [
+              35.304207,
+              0.581413
+            ],
+            [
+              35.304323,
+              0.580592
+            ],
+            [
+              35.303745,
+              0.580414
+            ],
+            [
+              35.303506,
+              0.574643
+            ],
+            [
+              35.302293,
+              0.574201
+            ],
+            [
+              35.302613,
+              0.573442
+            ],
+            [
+              35.301116,
+              0.572776
+            ],
+            [
+              35.30083,
+              0.57152
+            ],
+            [
+              35.301658,
+              0.570487
+            ],
+            [
+              35.30214,
+              0.568928
+            ],
+            [
+              35.304633,
+              0.569873
+            ],
+            [
+              35.31029,
+              0.572147
+            ],
+            [
+              35.310133,
+              0.573182
+            ],
+            [
+              35.309916,
+              0.574592
+            ],
+            [
+              35.30844,
+              0.584353
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "notice": "Campus boundary, buildings and paths generated from OpenStreetMap by scripts/sync_campus_data.py. Do not hand-edit generated files; re-run the script or edit public/data/survey-worksheet.csv after a field survey."
+}
