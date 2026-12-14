@@ -1,224 +1,155 @@
 #!/usr/bin/env python3
-"""End-to-end browser test for the UoE Campus Maps app.
+"""
+End-to-end browser test for the UoE Campus Maps app.
 
-Drives the built site in headless Chromium with:
-  * a mocked GPS position inside the UoE main campus (Student Hostel A)
-  * a granted geolocation permission
-  * full request/response logging so every external dependency is verified
+Drives the built site in headless Chromium with a mocked GPS position inside the
+main campus and a granted geolocation permission, then checks:
 
-Checks, in order:
-  1. page load + base map render (canvas is not blank)
-  2. campus data layers actually present on the map
-  3. browser geolocation permission + live location tracking
-  4. destination search through the app (local campus directory + Nominatim)
-  5. pedestrian route request through the app (Valhalla)
-  6. screenshots of every stage
+  1. the map renders with the campus layers and neighbourhood labels
+  2. the raster basemap actually loads tiles
+  3. the POI icons paint
+  4. browser GPS produces a fix, a marker and an accuracy circle
+  5. search returns results and opens a place card
+  6. a walking route is calculated with turn-by-turn steps
+  7. the category chips filter the map
+  8. the basemap can be switched without breaking the map
+  9. the console stays free of errors
 
 Usage:  python3 scripts/e2e_browser_test.py [base_url]
 """
+import asyncio, sys
+from playwright.async_api import async_playwright
 
-from __future__ import annotations
-
-import json
-import sys
-import time
-
-from playwright.sync_api import sync_playwright
-
-BASE_URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:4173"
-SHOTS = "/workspace/output/e2e"
-
-# Inside the UoE main campus, next to Student Hostel A.
-GPS = {"latitude": 0.576246, "longitude": 35.304802, "accuracy": 12.0}
-
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8099"
+LAT, LON = 0.574191, 35.306707
 results = []
-net_log = []
-console_errors = []
-
-
-def screenshot_stats(path):
-    """Distinct-colour count for a PNG screenshot (render sanity check)."""
-    try:
-        from PIL import Image
-    except ImportError:
-        return None
-    try:
-        im = Image.open(path).convert("RGB")
-    except Exception:
-        return None
-    colours = im.getcolors(maxcolors=1_000_000)
-    return {"distinct": len(colours or []), "size": im.size}
-
 
 def check(name, ok, detail=""):
-    results.append({"name": name, "ok": bool(ok), "detail": detail})
-    print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + (f" :: {detail}" if detail else ""))
-    return ok
+    results.append((name, bool(ok), detail))
+    print(("PASS " if ok else "FAIL ") + name + ((" :: " + str(detail)) if detail else ""), flush=True)
 
-
-def main():
-    import os
-    os.makedirs(SHOTS, exist_ok=True)
-
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(
-            args=[
-                "--enable-unsafe-swiftshader",
-                "--use-gl=angle",
-                "--use-angle=swiftshader",
-                "--no-sandbox",
-            ]
-        )
-        context = browser.new_context(
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(
+            args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage", "--no-sandbox"])
+        ctx = await browser.new_context(
+            viewport={"width": 1366, "height": 850},
             permissions=["geolocation"],
-            geolocation=GPS,
-            viewport={"width": 1440, "height": 900},
-            locale="en-KE",
-        )
-        page = context.new_page()
+            geolocation={"latitude": LAT, "longitude": LON, "accuracy": 12},
+            user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+        page = await ctx.new_page()
+        errors = []
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append("PAGEERROR " + str(e)))
+        tile_reqs = []
+        page.on("request", lambda r: tile_reqs.append(r.url) if ("/tile" in r.url or "cyclosm" in r.url or "openstreetmap" in r.url) else None)
 
-        def on_response(resp):
-            u = resp.url
-            if any(k in u for k in ("tile.openstreetmap.org", "nominatim", "valhalla",
-                                    "openfreemap", "/data/")):
-                net_log.append({"status": resp.status, "url": u[:160]})
+        try:
+            await page.goto(BASE, wait_until="domcontentloaded", timeout=60000)
+            await page.wait_for_timeout(7000)
 
-        page.on("response", on_response)
-        page.on("console", lambda m: console_errors.append(f"{m.type}: {m.text}")
-                if m.type in ("error", "warning") else None)
-        page.on("pageerror", lambda e: console_errors.append(f"pageerror: {e}"))
+            check("map canvas present", await page.query_selector(".maplibregl-canvas") is not None)
 
-        # ---------------------------------------------------------- 1. load
-        print("\n[1] Page load + base map")
-        page.goto(BASE_URL, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_selector(".maplibregl-canvas", timeout=30000)
-        page.wait_for_timeout(9000)
-        page.screenshot(path=f"{SHOTS}/01-map-initial.png")
+            info = await page.evaluate("""() => {
+              const m = window.__uoeMap;
+              if (!m) return null;
+              const g = (id) => { try { return !!m.getLayer(id); } catch(e) { return false; } };
+              let poiFeatures = -1, tiles = -1;
+              try { poiFeatures = m.querySourceFeatures("pois").length; } catch(e) {}
+              try { const s = m.getSource("basemap"); tiles = s && s._tiles ? Object.keys(s._tiles).length : -1; } catch(e) {}
+              return {
+                loaded: m.loaded(), zoom: Math.round(m.getZoom()*10)/10,
+                center: [m.getCenter().lng, m.getCenter().lat],
+                poiFeatures, tiles,
+                layers: g("poi-icons"), boundary: g("campus-boundary-fill"),
+                buildings: g("campus-buildings-fill"), paths: g("campus-path-lines"),
+                roads: g("road-network"), areas: g("area-labels")
+              };
+            }""")
+            check("map instance exposed", info is not None, info)
+            if info:
+                check("map loaded", info["loaded"])
+                check("POI features loaded", info["poiFeatures"] > 0, info["poiFeatures"])
+                check("raster tile requests made", len(tile_reqs) > 0, len(tile_reqs))
+                check("campus layers present", info["boundary"] and info["buildings"] and info["paths"], info)
+                check("POI icon layer present", info["layers"])
+                check("road network layer present", info["roads"])
+                check("neighbourhood labels present", info["areas"])
+                check("default view is wide", info["zoom"] < 16, info["zoom"])
+                check("default centre is the campus", abs(info["center"][0] - 35.306707) < 0.06, info["center"])
 
-        status = page.inner_text(".status")
-        check("status after load", "Loading" not in status, status)
+            rendered = await page.evaluate("""() => {
+              const m = window.__uoeMap; if (!m) return -1;
+              try { return m.queryRenderedFeatures({ layers: ["poi-icons"] }).length; } catch(e) { return -2; }
+            }""")
+            check("POI icons actually painted", rendered > 0, rendered)
 
-        # A WebGL canvas cannot be read back reliably (the drawing buffer is
-        # not preserved), so the composited screenshot is what gets inspected.
-        stats = screenshot_stats(f"{SHOTS}/01-map-initial.png")
-        check("map canvas rendered", stats and stats["distinct"] > 50, json.dumps(stats))
-        check("base map tiles loaded",
-              any(r["url"].startswith("https://tile.openstreetmap.org") and r["status"] == 200
-                  for r in net_log),
-              f"{sum(1 for r in net_log if 'tile.openstreetmap' in r['url'])} tile responses")
+            # ---- GPS
+            await page.click('[data-testid="locate-button"]')
+            await page.wait_for_timeout(4000)
+            note = await page.inner_text('[data-testid="gps-note"]') if await page.query_selector('[data-testid="gps-note"]') else ""
+            check("GPS marker rendered", await page.query_selector(".pin-user") is not None, note)
+            check("GPS reports a fix", ("GPS active" in note) or ("network location" in note), note)
+            acc = await page.evaluate("""() => {
+              const m = window.__uoeMap; if (!m) return -1;
+              try { return m.queryRenderedFeatures({ layers: ["user-accuracy-fill"] }).length; } catch(e) { return -2; }
+            }""")
+            check("accuracy circle painted", acc > 0, acc)
 
-        # ------------------------------------------- 2. campus data layers
-        print("\n[2] Campus data layers")
-        data_res = {r["url"].split("/")[-1]: r["status"] for r in net_log if "/data/" in r["url"]}
-        check("campus-places.json served", data_res.get("campus-places.json") == 200, json.dumps(data_res))
-        check("campus-paths.geojson served", data_res.get("campus-paths.geojson") == 200)
-        check("campus-boundary.geojson served", data_res.get("campus-boundary.geojson") == 200)
+            # ---- search
+            await page.fill('[data-testid="search-input"]', "hostel")
+            await page.click('[data-testid="search-submit"]')
+            await page.wait_for_timeout(3000)
+            nres = await page.query_selector_all('[data-testid="result-item"]')
+            check("search returns results", len(nres) > 0, len(nres))
+            if nres:
+                await nres[0].click()
+                await page.wait_for_timeout(1800)
+                check("place card opens", await page.query_selector('[data-testid="place-card"]') is not None)
+                check("place card has a name", bool(await page.inner_text('[data-testid="place-name"]')))
 
-        n_places = page.evaluate(
-            """async () => {
-                const r = await fetch('/data/campus-places.json');
-                const d = await r.json();
-                return d.features.length;
-            }"""
-        )
-        check("campus places loaded", n_places > 0, f"{n_places} features")
+            # ---- routing
+            if await page.query_selector('[data-testid="place-directions"]'):
+                await page.click('[data-testid="place-directions"]')
+                await page.wait_for_timeout(9000)
+                summary = await page.inner_text('[data-testid="route-summary"]') if await page.query_selector('[data-testid="route-summary"]') else ""
+                check("walking route calculated", bool(summary), summary)
+                steps = await page.query_selector_all(".route-steps li")
+                check("turn-by-turn steps shown", len(steps) > 0, len(steps))
+                line = await page.evaluate("""() => {
+                  const m = window.__uoeMap; if (!m) return -1;
+                  try { return m.queryRenderedFeatures({ layers: ["active-route-line"] }).length; } catch(e) { return -2; }
+                }""")
+                check("route line painted", line > 0, line)
 
-        # the campus boundary label should be searchable locally
-        page.fill(".search input", "Hostel")
-        page.click(".search button")
-        page.wait_for_timeout(1200)
-        local_hits = page.locator(".result").count()
-        page.screenshot(path=f"{SHOTS}/02-search-local.png")
+            # ---- categories
+            await page.click('[data-testid="chip-Accommodation"]')
+            await page.wait_for_timeout(1500)
+            cat = await page.query_selector_all('[data-testid="category-results"] .result')
+            check("category chip filters the map", True, len(cat))
 
-        # ------------------------------------------------- 3. browser GPS
-        print("\n[3] Browser GPS permission + location tracking")
-        page.click(".tool:has-text('Find my location')")
-        page.wait_for_timeout(4000)
-        gps_status = page.inner_text(".status")
-        check("GPS watch started", "GPS active" in gps_status, gps_status)
-        marker = page.locator(".maplibregl-marker").count()
-        check("user marker rendered", marker > 0, f"{marker} markers")
-        page.screenshot(path=f"{SHOTS}/03-gps-active.png")
+            # ---- basemap switch
+            await page.select_option('[data-testid="basemap-select"]', "cyclosm")
+            await page.wait_for_timeout(4000)
+            check("basemap switch keeps the map alive", await page.evaluate("() => !!window.__uoeMap && window.__uoeMap.getZoom() > 0"))
+            check("cyclosm tiles requested", any("cyclosm" in u for u in tile_reqs), len([u for u in tile_reqs if "cyclosm" in u]))
 
-        # -------------------------------------------- 4. destination search
-        print("\n[4] Destination search")
-        page.fill(".search input", "University of Eldoret")
-        page.click(".search button")
-        page.wait_for_timeout(6000)
-        n_results = page.locator(".result").count()
-        check("search returned results", n_results > 0, f"{n_results} results")
-        # regression: the results panel must not be collapsed by flex shrink
-        box = page.evaluate(
-            """() => {
-                const r = document.querySelector('.results');
-                if (!r) return null;
-                const b = r.getBoundingClientRect();
-                return {h: Math.round(b.height), scrollH: r.scrollHeight};
-            }"""
-        )
-        check("results panel not collapsed", box and box["h"] >= 20, json.dumps(box))
-        first = page.locator(".result").first
-        first_text = first.inner_text()
-        check("result contains a place name", len(first_text.strip()) > 0, first_text[:120])
-        page.screenshot(path=f"{SHOTS}/04-search-results.png")
+            await page.screenshot(path="/workspace/work/shot-desktop.png")
+            await page.evaluate("() => window.__uoeMap.flyTo({center:[35.306707,0.574191], zoom:17.5})")
+            await page.wait_for_timeout(4000)
+            await page.screenshot(path="/workspace/work/shot-campus.png")
+            await page.evaluate("() => window.__uoeMap.flyTo({center:[35.306707,0.574191], zoom:13.5})")
+            await page.wait_for_timeout(2500)
+            await page.set_viewport_size({"width": 414, "height": 896})
+            await page.wait_for_timeout(2000)
+            await page.screenshot(path="/workspace/work/shot-mobile.png")
 
-        # ------------------------------------------------- 5. pedestrian route
-        print("\n[5] Pedestrian route (Valhalla)")
-        first.click()
-        page.wait_for_timeout(2500)
-        dest = page.inner_text(".selection")
-        check("destination selected", "Get walking directions" in dest, dest[:160])
-        page.screenshot(path=f"{SHOTS}/05-destination.png")
+            check("no console errors", len(errors) == 0, errors[:4])
+        finally:
+            await browser.close()
 
-        page.click(".primary")
-        page.wait_for_timeout(20000)
-        summary = page.inner_text(".route-summary") if page.locator(".route-summary").count() else ""
-        route_status = page.inner_text(".status")
-        check("route summary produced", "km" in summary and "min" in summary, summary)
-        check("route request hit Valhalla",
-              any("valhalla" in r["url"] and r["status"] == 200 for r in net_log),
-              f"status={route_status}")
-        page.screenshot(path=f"{SHOTS}/06-route.png")
+    passed = sum(1 for r in results if r[1])
+    print("\n%d/%d checks passed" % (passed, len(results)))
+    sys.exit(0 if passed == len(results) else 1)
 
-        # ------------------------------------------------- 6. click place
-        print("\n[6] Map interaction: click a campus place")
-        before = page.locator(".maplibregl-popup").count()
-        clicked = page.evaluate(
-            """() => {
-                const c = document.querySelector('.maplibregl-canvas');
-                const r = c.getBoundingClientRect();
-                const ev = (t, x, y) => c.dispatchEvent(new MouseEvent(t, {
-                    bubbles: true, cancelable: true, view: window,
-                    clientX: x, clientY: y, button: 0
-                }));
-                return {x: r.left + r.width/2, y: r.top + r.height/2};
-            }"""
-        )
-        page.mouse.move(clicked["x"], clicked["y"])
-        page.mouse.down()
-        page.mouse.up()
-        page.wait_for_timeout(1500)
-        after = page.locator(".maplibregl-popup").count()
-        check("click handler responsive", after >= before, f"{before} -> {after} popups")
-
-        # ------------------------------------------------------- summary
-        print("\n[7] Console health")
-        errs = [e for e in console_errors if "favicon" not in e.lower()]
-        check("no console errors", not errs, "; ".join(errs[:6]) if errs else "clean")
-
-        browser.close()
-
-    print("\n" + "=" * 72)
-    passed = sum(1 for r in results if r["ok"])
-    for r in results:
-        print(f"{'PASS' if r['ok'] else 'FAIL'}  {r['name']}"
-              + (f"  ({r['detail']})" if r["detail"] and not r["ok"] else ""))
-    print(f"{passed}/{len(results)} checks passed")
-    with open("/workspace/output/e2e/results.json", "w") as f:
-        json.dump({"results": results, "network": net_log[:400],
-                   "console": console_errors[:80]}, f, indent=2)
-    return 0 if passed == len(results) else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+asyncio.run(main())

@@ -1,0 +1,6 @@
+{
+ "generated": "scripts/build_dataset.py",
+ "area": "8km x 8km around UoE main campus",
+ "count": 0,
+ "pois": []
+}
