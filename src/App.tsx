@@ -5,7 +5,11 @@ type Place = {
   id: string; name: string; category: string; description?: string;
   coordinates: [number, number]; source?: string;
 };
-type SearchResult = { name: string; coordinates: [number, number]; detail: string };
+type SearchResult = { name: string; coordinates: [number, number]; detail: string; pending?: boolean };
+type Unit = {
+  id: string; name: string; level: string; parent: string | null;
+  source_url: string; location: [number, number] | null; verified: boolean;
+};
 
 // Verified campus centre: label point of the University of Eldoret main
 // campus (Chepkoilel) boundary, OSM way 171569878 / Wikidata Q7895375.
@@ -57,6 +61,7 @@ export default function App() {
   const [showBoundary, setShowBoundary] = useState(true);
   const [query, setQuery] = useState("");
   const [places, setPlaces] = useState<Place[]>([]);
+  const [units, setUnits] = useState<Unit[]>([]);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [status, setStatus] = useState("Loading base map…");
   const [gpsOn, setGpsOn] = useState(false);
@@ -80,6 +85,13 @@ export default function App() {
         readyMsg.current = `${parsed.length} campus places loaded`;
         setStatus(s => (s.startsWith("Loading") ? readyMsg.current : s));
       }).catch(() => setStatus("Campus directory unavailable"));
+  }, []);
+
+  useEffect(() => {
+    fetch("/data/campus-units.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (Array.isArray(data?.units)) setUnits(data.units); })
+      .catch(() => { /* the official unit list is optional */ });
   }, []);
 
   useEffect(() => {
@@ -219,6 +231,10 @@ export default function App() {
     try {
       const local = places.filter(p => `${p.name} ${p.category} ${p.description}`.toLowerCase().includes(q.toLowerCase()))
         .map(p => ({ name: p.name, coordinates: p.coordinates, detail: p.category }));
+      // Official Schools and Departments have no surveyed position yet, so they
+      // are listed as pending rather than being given an invented coordinate.
+      const localUnits = units.filter(u => u.name.toLowerCase().includes(q.toLowerCase()))
+        .map(u => ({ name: u.name, coordinates: [0, 0] as [number, number], detail: u.level === "school" ? "School" : "Department", pending: true }));
       // Nominatim is used as a convenience geocoder. Respect its public usage policy:
       // do not automate bulk requests; use a production provider/self-hosted instance at scale.
       const url = new URL("https://nominatim.openstreetmap.org/search");
@@ -231,7 +247,7 @@ export default function App() {
         coordinates: [Number(x.lon), Number(x.lat)],
         detail: x.display_name
       }));
-      const merged = [...local, ...remote].filter((x, i, a) =>
+      const merged = [...local, ...localUnits, ...remote].filter((x, i, a) =>
         a.findIndex(y => y.name === x.name && y.coordinates[0] === x.coordinates[0]) === i
       );
       setResults(merged);
@@ -243,6 +259,11 @@ export default function App() {
   }
 
   function selectResult(r: SearchResult) {
+    if (r.pending) {
+      setResults([]); setQuery(r.name);
+      setStatus(`${r.name} is an official campus unit, but its building has not been surveyed yet, so no position is shown. See the survey worksheet in public/data/survey-worksheet.csv.`);
+      return;
+    }
     setDestination(r); setResults([]); setQuery(r.name); setRouteSummary("");
     mapRef.current?.flyTo({ center: r.coordinates, zoom: 18, essential: true });
   }
@@ -337,6 +358,13 @@ export default function App() {
     if (watchId.current !== null) navigator.geolocation.clearWatch(watchId.current);
   }, []);
 
+  const schools = units.filter(u => u.level === "school");
+  const deptsBySchool: Record<string, Unit[]> = {};
+  for (const u of units) {
+    if (u.level !== "department" || !u.parent) continue;
+    (deptsBySchool[u.parent] ||= []).push(u);
+  }
+
   return <main className="app-shell">
     <header className="topbar">
       <div className="brand"><div className="brand-mark">U</div><div><strong>UoE Maps</strong><small>University of Eldoret · Campus guide</small></div></div>
@@ -366,6 +394,20 @@ export default function App() {
           {gpsOn && <button className="tool" onClick={stopGps}>⊘ <span>Stop GPS</span></button>}
           {destination && <button className="tool" onClick={() => { setDestination(null); setRouteSummary(""); setQuery(""); const s = mapRef.current?.getSource("active-route") as GeoJSONSource; s?.setData({type:"FeatureCollection",features:[]} as any); }}>× <span>Clear destination and route</span></button>}
         </div>
+        <div className="units">
+          <div className="section-label">OFFICIAL CAMPUS UNITS</div>
+          <p className="units-note">Names published by the University of Eldoret. Positions are still being surveyed, so these have no map marker yet.</p>
+          <div className="units-scroll">
+            {schools.map(s => (
+              <div key={s.id} className="unit-school">
+                <b>{s.name}</b>
+                {deptsBySchool[s.id]?.length > 0 && (
+                  <div className="unit-depts">{deptsBySchool[s.id].map(d => <span key={d.id}>{d.name.replace(/^Department of /, "")}</span>)}</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="layers">
           <div className="section-label">MAP LAYERS</div>
           <label><input type="checkbox" checked={showPaths} onChange={e => setShowPaths(e.target.checked)} /> <span>Campus paths</span></label>
@@ -378,7 +420,9 @@ export default function App() {
           descriptive placeholders pending the field survey in
           <code>public/data/survey-worksheet.csv</code>.
           Walking routes come from a public Valhalla demo server and follow public OSM footpaths,
-          not a surveyed campus routing graph.</div>
+          not a surveyed campus routing graph.
+          The official School and Department list comes from uoeld.ac.ke; those units are
+          listed below without a map marker until their position is surveyed.</div>
         <footer>Map data © OpenStreetMap contributors · Base tiles: OSM standard tile server · Search: Nominatim · Routing: Valhalla (public demo services)</footer>
       </aside>
       <div className="map-wrap"><div ref={mapNode} className="map" /><div className="map-hint">University of Eldoret · Main campus, Chepkoilel · Zoom and explore</div></div>

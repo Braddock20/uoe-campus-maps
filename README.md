@@ -126,19 +126,27 @@ No Cloudflare secret is needed by the frontend build itself.
 | `public/data/campus-places.json` | Point features — campus, buildings, hostels, health centre, landmarks |
 | `public/data/campus-paths.geojson` | LineString features — campus service roads and footways |
 | `public/data/campus-boundary.geojson` | Polygon feature — the campus extent |
-| `public/data/survey-worksheet.csv` | Field-survey sheet (blank name/entrance columns) |
+| `public/data/campus-units.json` | The official School/Department names from uoeld.ac.ke (8 schools, 31 departments), each with `location: null` |
+| `public/data/survey-worksheet.csv` | Field-survey sheet — 17 building rows + 39 official-unit rows, blank name/entrance columns |
 
-## Refresh the campus data from OSM
+## Refresh the campus data
 
 ```bash
-python3 scripts/sync_campus_data.py                 # fetch from the OSM API
+python3 scripts/sync_campus_data.py                 # campus geometry from the OSM API
 python3 scripts/sync_campus_data.py --offline x.xml # rebuild from a saved extract
+python3 scripts/sync_campus_units.py                # official School/Department names from uoeld.ac.ke
 ```
 
 The script never invents a coordinate. Elements with no OSM name get a descriptive
 placeholder plus the OSM id, so a later field survey can attach the official name.
 
 ## Collecting real campus data
+
+See **[docs/CAMPUS-SURVEY.md](docs/CAMPUS-SURVEY.md)** for the full field-survey
+procedure. In short: `public/data/survey-worksheet.csv` has 56 rows — 17 surveyed
+buildings (geometry already known, name and entrance blank) and 39 official
+Schools/Departments (names already known, position blank). Fill in the blanks on
+campus and the data goes back into the app.
 
 1. Open `public/data/survey-worksheet.csv`. Every row is a building that already has
    verified map geometry.
