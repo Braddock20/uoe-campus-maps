@@ -80,6 +80,7 @@ export interface Route {
   distance_m: number;
   duration_s: number;
   costing: Costing;
+  provider?: string;
   source: string;
 }
 

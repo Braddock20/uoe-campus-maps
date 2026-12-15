@@ -354,3 +354,28 @@ footer { font-size: 10px; color: #9aa0a6; line-height: 1.5; }
 @media (max-width: 480px) {
   .brand-text { display: none; }
 }
+
+
+/* declutter — keep map primary */
+.category-bar {
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+}
+.category-bar::-webkit-scrollbar { display: none; }
+.category-bar button {
+  font-size: 12px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.layers { opacity: 0.9; }
+.units { max-height: 160px; overflow: auto; }
+.units-note { font-size: 11px; color: var(--muted); }
+@media (max-width: 720px) {
+  .topbar { padding: 8px 10px; }
+  .brand-text small { display: none; }
+  .sidebar { max-height: 42vh; }
+}

@@ -1,4 +1,7 @@
 import type { Costing, Route, RouteStep } from "./types";
+import { campusWalk, nearCampus, buildCampusGraph } from "./campusRouter";
+
+export { buildCampusGraph, nearCampus };
 
 const VALHALLA = "https://valhalla1.openstreetmap.de/route";
 const OSRM_FOOT = "https://routing.openstreetmap.de/routed-foot/route/v1/foot";
@@ -97,6 +100,12 @@ export async function fetchRoute(
   to: [number, number],
   costing: Costing = "pedestrian"
 ): Promise<Route> {
+  // Prefer the campus footpath graph when both ends are on campus (walking only).
+  if (costing === "pedestrian" && nearCampus(from[0], from[1]) && nearCampus(to[0], to[1])) {
+    const local = campusWalk(from, to);
+    if (local && local.distance_m > 0) return local;
+  }
+
   let lastError = "Routing service unavailable.";
   try {
     const v = await valhalla(from, to, costing);

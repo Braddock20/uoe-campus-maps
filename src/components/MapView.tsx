@@ -12,6 +12,8 @@ export interface MapViewProps {
   roads: any;
   boundary: any;
   sports: any;
+  vegetation: any;
+  pathsData: any;
   route: Route | null;
   selected: Poi | null;
   gps: GpsState;
@@ -243,9 +245,23 @@ export default function MapView(props: MapViewProps) {
         m.addLayer({
           id: "campus-path-lines", type: "line", source: "campus-paths", minzoom: 15,
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#16a34a", "line-width": 2.5, "line-opacity": 0.75, "line-dasharray": [2, 1.5] }
+          paint: { "line-color": "#15803d", "line-width": 3, "line-opacity": 0.85, "line-dasharray": [1, 0] }
         });
       }
+      
+      if (!m.getSource("campus-vegetation") && p.vegetation) {
+        m.addSource("campus-vegetation", { type: "geojson", data: p.vegetation });
+        m.addLayer({
+          id: "campus-vegetation-fill", type: "fill", source: "campus-vegetation",
+          paint: { "fill-color": [
+            "match", ["get", "landuse"],
+            "forest", "#86efac",
+            "grass", "#bbf7d0",
+            "#a7f3d0"
+          ], "fill-opacity": 0.35 }
+        }, "campus-buildings-fill");
+      }
+
       if (!m.getSource("campus-sports") && p.sports) {
         m.addSource("campus-sports", { type: "geojson", data: p.sports });
         m.addLayer({
@@ -398,7 +414,7 @@ export default function MapView(props: MapViewProps) {
       userMarker.current.remove();
       userMarker.current = null;
     }
-  }, [props.pois, props.route, props.selected, props.gps, props.showRoads, props.showCampus,
+  }, [props.pois, props.route, props.selected, props.gps, props.showRoads, props.showCampus, props.sports, props.vegetation,
       props.selectedCategories, props.basemapId]);
 
   // ---- basemap switching

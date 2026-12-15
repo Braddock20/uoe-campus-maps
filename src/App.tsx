@@ -9,7 +9,7 @@ import AddPlaceDialog from "./components/AddPlaceDialog";
 import type { Area, Costing, GpsState, Poi, Route, SearchHit, Unit } from "./types";
 import { apiHealth, loadPois, loadStaticAreas, loadUnits, submitPlace } from "./data";
 import { searchEverything } from "./search";
-import { fetchRoute, COSTING_LABEL } from "./routing";
+import { fetchRoute, COSTING_LABEL, buildCampusGraph } from "./routing";
 import { GpsController } from "./gps";
 import { formatDistance, formatDuration, haversine, COVERAGE_BOUNDS, COVERAGE_CENTER } from "./geo";
 import { BASEMAPS } from "./mapStyle";
@@ -26,6 +26,7 @@ export default function App() {
   const [roads, setRoads] = useState<any>(EMPTY_GEO);
   const [boundary, setBoundary] = useState<any>(EMPTY_GEO);
   const [sports, setSports] = useState<any>(EMPTY_GEO);
+  const [vegetation, setVegetation] = useState<any>(EMPTY_GEO);
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchHit[]>([]);
@@ -67,22 +68,24 @@ export default function App() {
       setPois(p.pois);
       setUnits(u);
       setAreas(a);
-      const [b, pa, r, bd, sp] = await Promise.all([
+      const [b, pa, r, bd, sp, vg] = await Promise.all([
         fetch("/data/campus-buildings.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
         fetch("/data/campus-paths.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
         fetch("/data/roads.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
         fetch("/data/campus-boundary.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
-        fetch("/data/campus-sports.geojson").then(x => x.json()).catch(() => EMPTY_GEO)
+        fetch("/data/campus-sports.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
+        fetch("/data/campus-vegetation.geojson").then(x => x.json()).catch(() => EMPTY_GEO)
       ]);
       if (!alive) return;
-      setBuildings(b); setPaths(pa); setRoads(r); setBoundary(bd); setSports(sp);
+      setBuildings(b); setPaths(pa); setRoads(r); setBoundary(bd); setSports(sp); setVegetation(vg);
+      try { buildCampusGraph(pa); } catch { /* graph optional */ }
       const health = await apiHealth();
       if (!alive) return;
       setApiOnline(health?.ok === true);
       setStatus(
         p.source === "api"
-          ? "Connected to the live location database"
-          : "Using the bundled OpenStreetMap dataset"
+          ? "Live location database"
+          : "Campus map ready"
       );
     })();
     return () => { alive = false; };
@@ -397,7 +400,7 @@ export default function App() {
           </div>
           <footer>
             Map data © OpenStreetMap contributors · Tiles: OpenStreetMap / CyclOSM / OpenTopoMap ·
-            Geocoding: Nominatim · Routing: Valhalla and OSRM
+            Routing: campus paths + Valhalla
           </footer>
         </aside>
 
@@ -410,6 +413,8 @@ export default function App() {
             roads={roads}
             boundary={boundary}
             sports={sports}
+            vegetation={vegetation}
+            pathsData={paths}
             route={route}
             selected={selectedPoi}
             gps={gps}
