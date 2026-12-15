@@ -25,6 +25,7 @@ export default function App() {
   const [paths, setPaths] = useState<any>(EMPTY_GEO);
   const [roads, setRoads] = useState<any>(EMPTY_GEO);
   const [boundary, setBoundary] = useState<any>(EMPTY_GEO);
+  const [sports, setSports] = useState<any>(EMPTY_GEO);
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchHit[]>([]);
@@ -66,14 +67,15 @@ export default function App() {
       setPois(p.pois);
       setUnits(u);
       setAreas(a);
-      const [b, pa, r, bd] = await Promise.all([
+      const [b, pa, r, bd, sp] = await Promise.all([
         fetch("/data/campus-buildings.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
         fetch("/data/campus-paths.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
         fetch("/data/roads.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
-        fetch("/data/campus-boundary.geojson").then(x => x.json()).catch(() => EMPTY_GEO)
+        fetch("/data/campus-boundary.geojson").then(x => x.json()).catch(() => EMPTY_GEO),
+        fetch("/data/campus-sports.geojson").then(x => x.json()).catch(() => EMPTY_GEO)
       ]);
       if (!alive) return;
-      setBuildings(b); setPaths(pa); setRoads(r); setBoundary(bd);
+      setBuildings(b); setPaths(pa); setRoads(r); setBoundary(bd); setSports(sp);
       const health = await apiHealth();
       if (!alive) return;
       setApiOnline(health?.ok === true);
@@ -407,6 +409,7 @@ export default function App() {
             paths={paths}
             roads={roads}
             boundary={boundary}
+            sports={sports}
             route={route}
             selected={selectedPoi}
             gps={gps}

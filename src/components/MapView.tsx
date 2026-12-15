@@ -11,6 +11,7 @@ export interface MapViewProps {
   paths: any;
   roads: any;
   boundary: any;
+  sports: any;
   route: Route | null;
   selected: Poi | null;
   gps: GpsState;
@@ -245,6 +246,18 @@ export default function MapView(props: MapViewProps) {
           paint: { "line-color": "#16a34a", "line-width": 2.5, "line-opacity": 0.75, "line-dasharray": [2, 1.5] }
         });
       }
+      if (!m.getSource("campus-sports") && p.sports) {
+        m.addSource("campus-sports", { type: "geojson", data: p.sports });
+        m.addLayer({
+          id: "campus-sports-fill", type: "fill", source: "campus-sports",
+          paint: { "fill-color": "#86efac", "fill-opacity": 0.45 }
+        });
+        m.addLayer({
+          id: "campus-sports-line", type: "line", source: "campus-sports",
+          paint: { "line-color": "#16a34a", "line-width": 1.5, "line-opacity": 0.7 }
+        });
+      }
+
 
       if (!m.getSource("user-accuracy")) {
         m.addSource("user-accuracy", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
