@@ -173,6 +173,74 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Central Tree Cover",
+        "landuse": "forest"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.3048,
+              0.5788
+            ],
+            [
+              35.3058,
+              0.5788
+            ],
+            [
+              35.3058,
+              0.5775
+            ],
+            [
+              35.3048,
+              0.5775
+            ],
+            [
+              35.3048,
+              0.5788
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Library Lawn",
+        "landuse": "grass"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.3058,
+              0.5808
+            ],
+            [
+              35.3068,
+              0.5808
+            ],
+            [
+              35.3068,
+              0.58
+            ],
+            [
+              35.3058,
+              0.58
+            ],
+            [
+              35.3058,
+              0.5808
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

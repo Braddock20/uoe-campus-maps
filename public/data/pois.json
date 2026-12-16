@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-15T09:06:16Z",
-  "area": "8km x 8km around UoE main campus",
-  "count": 56,
+  "generated": "2026-12-16T10:23:41Z",
+  "area": "University of Eldoret campus + 8km",
+  "count": 72,
   "pois": [
     {
-      "id": "uoe-gate-main",
+      "id": "gate-main",
       "name": "Main Gate",
       "display_name": "University of Eldoret Main Gate",
       "category": "Campus",
@@ -13,10 +13,11 @@
       "lat": 0.5809,
       "lon": 35.3068,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-gate-b",
+      "id": "gate-b",
       "name": "Gate B",
       "display_name": "University of Eldoret Gate B",
       "category": "Campus",
@@ -25,10 +26,11 @@
       "lat": 0.574,
       "lon": 35.3085,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-gate-c",
+      "id": "gate-c",
       "name": "Gate C",
       "display_name": "University Gate C",
       "category": "Campus",
@@ -37,34 +39,102 @@
       "lat": 0.5825,
       "lon": 35.3075,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-library",
+      "id": "library",
       "name": "New University Library",
       "display_name": "New University Library",
       "category": "Education",
       "subcategory": "Library",
       "label": "Library",
-      "lat": 0.5806,
-      "lon": 35.3062,
+      "lat": 0.58055,
+      "lon": 35.30615,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-forestry",
+      "id": "forestry-bldg",
       "name": "Forestry Building",
       "display_name": "Forestry Building UoE",
       "category": "Education",
       "subcategory": "Building",
       "label": "Forestry",
       "lat": 0.5809,
-      "lon": 35.3058,
+      "lon": 35.3057,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-admin",
+      "id": "school-business",
+      "name": "School of Business and Economics",
+      "display_name": "School of Business, Economics and Management Sciences",
+      "category": "Education",
+      "subcategory": "School",
+      "label": "Business School",
+      "lat": 0.5802,
+      "lon": 35.3038,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "school-education",
+      "name": "School of Education",
+      "display_name": "School of Education \u2014 University of Eldoret",
+      "category": "Education",
+      "subcategory": "School",
+      "label": "Education",
+      "lat": 0.581,
+      "lon": 35.305,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "school-science",
+      "name": "School of Science",
+      "display_name": "School of Science \u2014 University of Eldoret",
+      "category": "Education",
+      "subcategory": "School",
+      "label": "Science",
+      "lat": 0.5815,
+      "lon": 35.3065,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "maths-cs",
+      "name": "Maths & Computer Science",
+      "display_name": "Maths and Computer Science Department",
+      "category": "Education",
+      "subcategory": "Department",
+      "label": "Maths & CS",
+      "lat": 0.5813,
+      "lon": 35.306,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "chepkoilel-college",
+      "name": "Chepkoilel University College",
+      "display_name": "Chepkoilel University College (historic campus core)",
+      "category": "Education",
+      "subcategory": "Building",
+      "label": "Chepkoilel",
+      "lat": 0.58,
+      "lon": 35.3048,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "admin",
       "name": "Administration Block",
       "display_name": "Administration Block",
       "category": "Campus",
@@ -73,46 +143,141 @@
       "lat": 0.5788,
       "lon": 35.3052,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-hostel-b",
+      "id": "hostel-a",
+      "name": "Hostel A",
+      "display_name": "Hostel A (Male)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Hostel A",
+      "lat": 0.5795,
+      "lon": 35.3055,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "hostel-b",
       "name": "Hostel B",
-      "display_name": "Hostel B",
+      "display_name": "Hostel B (Male)",
       "category": "Accommodation",
       "subcategory": "Hostel",
       "label": "Hostel B",
-      "lat": 0.5798,
-      "lon": 35.306,
+      "lat": 0.57975,
+      "lon": 35.30605,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-hostel-d",
+      "id": "hostel-c",
+      "name": "Hostel C",
+      "display_name": "Hostel C (Male, PWD rooms)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Hostel C",
+      "lat": 0.5788,
+      "lon": 35.3058,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "hostel-d",
       "name": "Hostel D",
-      "display_name": "Hostel D",
+      "display_name": "Hostel D (Male, PWD rooms)",
       "category": "Accommodation",
       "subcategory": "Hostel",
       "label": "Hostel D",
-      "lat": 0.5778,
-      "lon": 35.3048,
+      "lat": 0.57775,
+      "lon": 35.30475,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-students-center",
+      "id": "hostel-e",
+      "name": "Hostel E",
+      "display_name": "Hostel E (Female)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Hostel E",
+      "lat": 0.5772,
+      "lon": 35.3052,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "hostel-f",
+      "name": "Hostel F",
+      "display_name": "Hostel F (Female, PWD rooms)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Hostel F",
+      "lat": 0.5768,
+      "lon": 35.3048,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "hostel-g",
+      "name": "Hostel G",
+      "display_name": "Hostel G (Female)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Hostel G",
+      "lat": 0.5764,
+      "lon": 35.3055,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "block-1",
+      "name": "Block 1",
+      "display_name": "Block 1 (Female hostel)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Block 1",
+      "lat": 0.576,
+      "lon": 35.3042,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "block-2",
+      "name": "Block 2",
+      "display_name": "Block 2 (Female hostel)",
+      "category": "Accommodation",
+      "subcategory": "Hostel",
+      "label": "Block 2",
+      "lat": 0.5757,
+      "lon": 35.3045,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "students-center",
       "name": "Students Center",
       "display_name": "University of Eldoret Students Center",
       "category": "Campus",
       "subcategory": "Student Centre",
       "label": "Students Center",
-      "lat": 0.5755,
+      "lat": 0.5754,
       "lon": 35.304,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-kerio-hall",
+      "id": "kerio-hall",
       "name": "Kerio Hall",
       "display_name": "Kerio Hall",
       "category": "Accommodation",
@@ -121,10 +286,11 @@
       "lat": 0.5738,
       "lon": 35.3045,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-main-mess",
+      "id": "main-mess",
       "name": "Main Mess / Cafeteria",
       "display_name": "Main Mess / Cafeteria",
       "category": "Food",
@@ -133,22 +299,50 @@
       "lat": 0.5789,
       "lon": 35.3045,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-clinic",
+      "id": "clinic",
       "name": "UoE Clinic / Dispensary",
       "display_name": "UoE Clinic / Dispensary",
       "category": "Healthcare",
       "subcategory": "Clinic",
       "label": "Clinic",
-      "lat": 0.5775,
-      "lon": 35.3055,
+      "lat": 0.5774,
+      "lon": 35.3056,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-sports-pavilion",
+      "id": "equity-atm",
+      "name": "Equity Bank ATM",
+      "display_name": "Equity Bank ATM (University of Eldoret)",
+      "category": "Services",
+      "subcategory": "ATM",
+      "label": "ATM",
+      "lat": 0.579,
+      "lon": 35.3064,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "kcb-atm",
+      "name": "KCB Mtaani",
+      "display_name": "KCB Mtaani James Kipsiro Chebet",
+      "category": "Services",
+      "subcategory": "ATM",
+      "label": "KCB",
+      "lat": 0.577,
+      "lon": 35.3046,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "sports-pavilion",
       "name": "Sports Pavilion",
       "display_name": "University of Eldoret Sports Pavilion",
       "category": "Attraction",
@@ -157,10 +351,11 @@
       "lat": 0.576,
       "lon": 35.307,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-football",
+      "id": "football-field",
       "name": "Main Football Field",
       "display_name": "Main Football Field",
       "category": "Attraction",
@@ -169,34 +364,37 @@
       "lat": 0.5785,
       "lon": 35.308,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-equity-atm",
-      "name": "Equity Bank ATM",
-      "display_name": "Equity Bank ATM (University of Eldoret)",
-      "category": "Services",
-      "subcategory": "ATM",
-      "label": "ATM",
-      "lat": 0.579,
-      "lon": 35.3065,
+      "id": "football-field-2",
+      "name": "Secondary Pitch",
+      "display_name": "Secondary Sports Pitch",
+      "category": "Attraction",
+      "subcategory": "Sports Field",
+      "label": "Pitch 2",
+      "lat": 0.577,
+      "lon": 35.308,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-fish-farm",
-      "name": "Fish Farm",
-      "display_name": "University of Eldoret Fish Farm",
+      "id": "forestry-grounds",
+      "name": "Forestry Grounds",
+      "display_name": "Forestry Grounds",
       "category": "Nature",
-      "subcategory": "Farm",
-      "label": "Fish Farm",
-      "lat": 0.572,
-      "lon": 35.31,
+      "subcategory": "Park",
+      "label": "Forestry Grounds",
+      "lat": 0.5812,
+      "lon": 35.3075,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-arboretum",
+      "id": "arboretum",
       "name": "Arboretum",
       "display_name": "University of Eldoret Arboretum",
       "category": "Nature",
@@ -205,22 +403,24 @@
       "lat": 0.582,
       "lon": 35.312,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-met",
-      "name": "Meteorological Station",
-      "display_name": "Chepkoilel Meteorological Station",
-      "category": "Services",
-      "subcategory": "Station",
-      "label": "Met Station",
-      "lat": 0.5745,
-      "lon": 35.3035,
+      "id": "fish-farm",
+      "name": "Fish Farm",
+      "display_name": "University of Eldoret Fish Farm",
+      "category": "Nature",
+      "subcategory": "Farm",
+      "label": "Fish Farm",
+      "lat": 0.572,
+      "lon": 35.31,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
-      "id": "uoe-primary",
+      "id": "primary-school",
       "name": "UoE Primary School",
       "display_name": "University of Eldoret Primary School",
       "category": "Education",
@@ -229,7 +429,34 @@
       "lat": 0.5815,
       "lon": 35.309,
       "campus": 1,
-      "source": "satellite-curated"
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "met-station",
+      "name": "Meteorological Station",
+      "display_name": "Chepkoilel Meteorological Station",
+      "category": "Services",
+      "subcategory": "Station",
+      "label": "Met Station",
+      "lat": 0.5745,
+      "lon": 35.3035,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
+    },
+    {
+      "id": "biotech-path",
+      "name": "Biotechnology Path",
+      "display_name": "Biotechnology Path",
+      "category": "Campus",
+      "subcategory": "Path",
+      "label": "Biotech Path",
+      "lat": 0.5765,
+      "lon": 35.3048,
+      "campus": 1,
+      "source": "aerial-satellite-2026-12",
+      "verified": true
     },
     {
       "id": "node-11710906769",
@@ -935,5 +1162,5 @@
       "source": "OpenStreetMap"
     }
   ],
-  "note": "Merged satellite-curated campus places (2026-12) with previous OSM gazetteer. Campus places now have real names and better positions."
+  "note": "Campus places refined from Google satellite aerial imagery + official UoE hostel list (A\u2013G, Blocks)."
 }

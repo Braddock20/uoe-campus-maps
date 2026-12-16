@@ -39,6 +39,26 @@ export const BASEMAPS: Basemap[] = [
     note: "CyclOSM, cycling-oriented OpenStreetMap rendering"
   },
   {
+    id: "satellite",
+    label: "Satellite",
+    tiles: [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    ],
+    attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+    maxzoom: 19,
+    note: "Esri World Imagery (aerial / satellite)"
+  },
+  {
+    id: "hybrid",
+    label: "Hybrid",
+    tiles: [
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    ],
+    attribution: "Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics",
+    maxzoom: 19,
+    note: "Esri World Imagery (use with labels overlay)"
+  },
+  {
     id: "topo",
     label: "Topographic",
     tiles: ["https://tile.opentopomap.org/{z}/{x}/{y}.png"],
