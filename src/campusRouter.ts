@@ -117,9 +117,10 @@ export function campusWalk(from: Pt, to: Pt): Route | null {
         lat: to[1]
       }],
       distance_m: Math.round(haversine_m(from, to)),
-      time_s: 30,
+      duration_s: 30,
       costing: "pedestrian",
-      provider: "campus-paths"
+      provider: "campus-paths",
+      source: "campus-paths"
     };
   }
 
@@ -203,9 +204,10 @@ export function campusWalk(from: Pt, to: Pt): Route | null {
         geometry,
         steps,
         distance_m: Math.round(dist),
-        time_s: Math.round(dist / 1.35),
+        duration_s: Math.round(dist / 1.35),
         costing: "pedestrian",
-        provider: "campus-paths"
+        provider: "campus-paths",
+        source: "campus-paths"
       };
     }
 
