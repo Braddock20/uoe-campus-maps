@@ -36,7 +36,7 @@ export default function App() {
   const [destination, setDestination] = useState<string>("");
   const [gps, setGps] = useState<GpsState>({ status: "idle", position: null, message: "", method: null });
   const [categories, setCategories] = useState<string[]>([]);
-  const [basemapId, setBasemapId] = useState("satellite");
+  const [basemapId, setBasemapId] = useState("uoe");
   const [showRoads, setShowRoads] = useState(true);
   const [showCampus, setShowCampus] = useState(true);
   const [busy, setBusy] = useState(false);
