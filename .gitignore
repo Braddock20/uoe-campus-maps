@@ -7,3 +7,6 @@ dist
 data-cache/
 out/
 data-cache/
+tiles/*.geojson
+tiles/*.mbtiles
+data-cache/
