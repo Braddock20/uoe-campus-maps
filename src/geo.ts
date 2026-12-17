@@ -40,16 +40,37 @@ export function bboxOf(map: any, pad = 0): [number, number, number, number] {
 }
 
 export function inBbox(lon: number, lat: number, bbox: number[]): boolean {
-  return lon >= bbox[0] && lat >= bbox[1] && lon <= bbox[2] && lat >= bbox[3];
+  return lon >= bbox[0] && lat >= bbox[1] && lon <= bbox[2] && lat <= bbox[3];
 }
 
-/** "8 km x 8 km" coverage window centred on the campus. */
-export const COVERAGE_CENTER: [number, number] = [35.306707, 0.574191];
-export const COVERAGE_SPAN_KM = 8;
+/**
+ * UoE dedicated map territory: fixed 4 km × 4 km square.
+ * Anchor = UoE Clinic / Dispensary (geographic centre of campus, not Admin by assumption).
+ * Source of truth: /data/map-grid-config.json (admin-editable).
+ */
+export const MAP_SQUARE_SIDE_M = 4000.0;
+export const COVERAGE_SPAN_KM = 4.0;
+
+export const COVERAGE_CENTER: [number, number] = [35.30556, 0.577198];
+export const ANCHOR_BUILDING = {
+  id: "clinic",
+  name: "UoE Clinic / Dispensary",
+  lat: 0.577198,
+  lon: 35.30556,
+};
+
+/** [[west, south], [east, north]] — MapLibre maxBounds */
 export const COVERAGE_BOUNDS: [[number, number], [number, number]] = [
-  [35.270637, 0.538191],
-  [35.342777, 0.610191]
+  [35.28759272497618, 0.5592316668229799],
+  [35.32352727502382, 0.5951642764210106],
 ];
+
+export const CAMERA = {
+  center: COVERAGE_CENTER as [number, number],
+  initialZoom: 13.2,
+  minZoom: 12.5,
+  maxZoom: 20,
+};
 
 export function compassIcon(heading: number | null): string {
   if (heading === null || !isFinite(heading)) return "arrow-up";

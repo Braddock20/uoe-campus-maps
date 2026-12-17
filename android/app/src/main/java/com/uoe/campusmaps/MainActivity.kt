@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
     private var mapboxMap: MapboxMap? = null
 
     // Campus centre (Chepkoilel)
-    private val campusCenter = LatLng(0.5785, 35.3058)
+    private val campusCenter = LatLng(0.577198, 35.305560) // UoE Clinic anchor — 4km square centre
 
     // Hosted assets — point these at Cloudflare Pages / R2 after upload
     private val buildingsGeoJsonUrl =
@@ -68,9 +68,18 @@ class MainActivity : AppCompatActivity() {
         mapView.onCreate(savedInstanceState)
         mapView.getMapAsync { map ->
             mapboxMap = map
+            map.setMinZoomPreference(12.5)
+            map.setMaxZoomPreference(20.0)
+            // 4 km × 4 km map territory (see public/data/map-grid-config.json)
+            map.setLatLngBoundsForCameraTarget(
+                com.mapbox.mapboxsdk.geometry.LatLngBounds.from(
+                    0.5951642764210106, 35.32352727502382,
+                    0.5592316668229799, 35.28759272497618
+                )
+            )
             map.cameraPosition = CameraPosition.Builder()
                 .target(campusCenter)
-                .zoom(16.0)
+                .zoom(13.2)
                 .build()
             applyStreetsStyle(map)
             setupUi(map)

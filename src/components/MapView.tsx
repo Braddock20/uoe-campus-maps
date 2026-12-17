@@ -88,8 +88,14 @@ export default function MapView(props: MapViewProps) {
     const map = new maplibregl.Map({
       container: node.current,
       style: buildStyle(basemap),
-      center: [35.306707, 0.574191],
-      zoom: 13.5,
+      center: [35.305560, 0.577198],
+      zoom: 13.2,
+      minZoom: 12.5,
+      maxZoom: 20,
+      maxBounds: [
+        [35.28759272497618, 0.5592316668229799],
+        [35.32352727502382, 0.5951642764210106],
+      ],
       attributionControl: { compact: false },
       cooperativeGestures: false
     });
@@ -174,6 +180,19 @@ export default function MapView(props: MapViewProps) {
             "text-size": 10
           },
           paint: { "text-color": "#5f6368", "text-halo-color": "#ffffff", "text-halo-width": 1.4 }
+        });
+      }
+
+      if (!m.getSource("map-square")) {
+        m.addSource("map-square", { type: "geojson", data: "/data/map-square-boundary.geojson" });
+        m.addLayer({
+          id: "map-square-line", type: "line", source: "map-square",
+          paint: {
+            "line-color": "#ea4335",
+            "line-width": 2,
+            "line-dasharray": [2, 2],
+            "line-opacity": 0.85
+          }
         });
       }
 

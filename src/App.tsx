@@ -11,7 +11,7 @@ import { apiHealth, loadPois, loadStaticAreas, loadUnits, submitPlace } from "./
 import { searchEverything } from "./search";
 import { fetchRoute, COSTING_LABEL, buildCampusGraph } from "./routing";
 import { GpsController } from "./gps";
-import { formatDistance, formatDuration, haversine, COVERAGE_BOUNDS, COVERAGE_CENTER } from "./geo";
+import { formatDistance, formatDuration, haversine, COVERAGE_BOUNDS, COVERAGE_CENTER, CAMERA, ANCHOR_BUILDING } from "./geo";
 import { BASEMAPS } from "./mapStyle";
 import { categoryMeta } from "./categories";
 
@@ -181,7 +181,19 @@ export default function App() {
     void gpsCtl.current?.start();
   }, [gps.status, gps.position]);
 
+  const resetToAnchor = useCallback(() => {
+    const map = mapRef.current || (window as any).__uoeMap;
+    map?.flyTo({
+      center: CAMERA.center,
+      zoom: CAMERA.initialZoom,
+      bearing: 0,
+      pitch: 0,
+      essential: true,
+    });
+  }, []);
+
   const onMapClick = useCallback((lon: number, lat: number) => {
+
     if (pickMode) {
       setManualStart([lon, lat]);
       gpsCtl.current?.setManual(lon, lat, "Start point picked on the map");
@@ -359,6 +371,10 @@ export default function App() {
           <div className="layers">
             <div className="section-label">MAP LAYERS</div>
             <label><input type="checkbox" checked={showCampus} onChange={e => setShowCampus(e.target.checked)} /> <span>Campus detail</span></label>
+            <button type="button" className="ghost" style={{marginTop: 8}} onClick={resetToAnchor}
+              title={"Centre on " + ANCHOR_BUILDING.name}>
+              Reset to campus centre
+            </button>
             <label><input type="checkbox" checked={showRoads} onChange={e => setShowRoads(e.target.checked)} /> <span>Road network (OSM vector)</span></label>
           </div>
 
