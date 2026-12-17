@@ -44,12 +44,14 @@ export function inBbox(lon: number, lat: number, bbox: number[]): boolean {
 }
 
 /**
- * UoE dedicated map territory: fixed 4 km × 4 km square.
- * Anchor = UoE Clinic / Dispensary (geographic centre of campus, not Admin by assumption).
- * Source of truth: /data/map-grid-config.json (admin-editable).
+ * Two-boundary circular geographical system.
+ * Inner = full detail; Outer = visual continuation. Same anchor centre.
+ * Source of truth: /data/map-grid-config.json
  */
-export const MAP_SQUARE_SIDE_M = 4000.0;
-export const COVERAGE_SPAN_KM = 4.0;
+export const INNER_RADIUS_M = 2000.0;
+export const OUTER_RADIUS_M = 2300.0;
+export const MAP_SQUARE_SIDE_M = 4600.0;
+export const COVERAGE_SPAN_KM = 4.6;
 
 export const COVERAGE_CENTER: [number, number] = [35.30556, 0.577198];
 export const ANCHOR_BUILDING = {
@@ -59,18 +61,38 @@ export const ANCHOR_BUILDING = {
   lon: 35.30556,
 };
 
-/** [[west, south], [east, north]] — MapLibre maxBounds */
+/** Bounding box of outer circle — MapLibre maxBounds (rectangular envelope). */
 export const COVERAGE_BOUNDS: [[number, number], [number, number]] = [
-  [35.28759272497618, 0.5592316668229799],
-  [35.32352727502382, 0.5951642764210106],
+  [35.284897700011385, 0.5565367484652511],
+  [35.326222299988615, 0.597859251534749],
 ];
 
 export const CAMERA = {
   center: COVERAGE_CENTER as [number, number],
-  initialZoom: 13.2,
-  minZoom: 12.5,
+  initialZoom: 13.4,
+  minZoom: 12.8,
   maxZoom: 20,
 };
+
+/** Soft-clamp map centre so it cannot leave the outer circle. */
+export function clampCenterToOuter(lon: number, lat: number): [number, number] {
+  const d = haversine(ANCHOR_BUILDING.lat, ANCHOR_BUILDING.lon, lat, lon);
+  if (d <= OUTER_RADIUS_M) return [lon, lat];
+  const toRad = (x: number) => (x * Math.PI) / 180;
+  const toDeg = (x: number) => (x * 180) / Math.PI;
+  const br = Math.atan2(
+    toRad(lon - ANCHOR_BUILDING.lon) * Math.cos(toRad(ANCHOR_BUILDING.lat)),
+    toRad(lat - ANCHOR_BUILDING.lat)
+  );
+  const ang = OUTER_RADIUS_M / EARTH_RADIUS;
+  const lat1 = toRad(ANCHOR_BUILDING.lat);
+  const lat2 = Math.asin(Math.sin(lat1) * Math.cos(ang) + Math.cos(lat1) * Math.sin(ang) * Math.cos(br));
+  const lon2 = toRad(ANCHOR_BUILDING.lon) + Math.atan2(
+    Math.sin(br) * Math.sin(ang) * Math.cos(lat1),
+    Math.cos(ang) - Math.sin(lat1) * Math.sin(lat2)
+  );
+  return [toDeg(lon2), toDeg(lat2)];
+}
 
 export function compassIcon(heading: number | null): string {
   if (heading === null || !isFinite(heading)) return "arrow-up";

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import maplibregl, { Map, Marker, GeoJSONSource } from "maplibre-gl";
 import type { Area, GpsState, Poi, Route } from "../types";
 import { BASEMAPS, buildStyle, loadPoiIcons, poiIconExpression, slug } from "../mapStyle";
-import { bboxOf } from "../geo";
+import { bboxOf, clampCenterToOuter } from "../geo";
 
 export interface MapViewProps {
   pois: Poi[];
@@ -88,13 +88,13 @@ export default function MapView(props: MapViewProps) {
     const map = new maplibregl.Map({
       container: node.current,
       style: buildStyle(basemap),
-      center: [35.305560, 0.577198],
-      zoom: 13.2,
-      minZoom: 12.5,
+      center: [35.30556, 0.577198],
+      zoom: 13.4,
+      minZoom: 12.8,
       maxZoom: 20,
       maxBounds: [
-        [35.28759272497618, 0.5592316668229799],
-        [35.32352727502382, 0.5951642764210106],
+        [35.284897700011385, 0.5565367484652511],
+        [35.326222299988615, 0.597859251534749],
       ],
       attributionControl: { compact: false },
       cooperativeGestures: false
@@ -103,6 +103,13 @@ export default function MapView(props: MapViewProps) {
     (window as any).__uoeMap = map;
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "bottom-right");
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+    map.on("moveend", () => {
+      const c = map.getCenter();
+      const [lon, lat] = clampCenterToOuter(c.lng, c.lat);
+      if (Math.abs(lon - c.lng) > 1e-7 || Math.abs(lat - c.lat) > 1e-7) {
+        map.setCenter([lon, lat]);
+      }
+    });
     map.on("error", (e: any) => console.error("[map]", e?.error?.message ?? e));
 
     const overlay = () => {
@@ -183,15 +190,16 @@ export default function MapView(props: MapViewProps) {
         });
       }
 
-      if (!m.getSource("map-square")) {
-        m.addSource("map-square", { type: "geojson", data: "/data/map-square-boundary.geojson" });
+      if (!m.getSource("map-boundaries")) {
+        m.addSource("map-boundaries", { type: "geojson", data: "/data/map-boundaries.geojson" });
         m.addLayer({
-          id: "map-square-line", type: "line", source: "map-square",
+          id: "map-boundaries-line", type: "line", source: "map-boundaries",
+          layout: { visibility: (window as any).__uoeShowBounds ? "visible" : "none" },
           paint: {
-            "line-color": "#ea4335",
-            "line-width": 2,
+            "line-color": ["match", ["get", "name"], "inner", "#1a73e8", "outer", "#ea4335", "#888"],
+            "line-width": 1.5,
             "line-dasharray": [2, 2],
-            "line-opacity": 0.85
+            "line-opacity": 0.7
           }
         });
       }
@@ -215,8 +223,11 @@ export default function MapView(props: MapViewProps) {
         m.addLayer({
           id: "other-buildings-fill", type: "fill", source: "campus-buildings",
           minzoom: 13,
-          filter: ["==", ["get", "campus"], 0],
-          paint: { "fill-color": "#9aa0a6", "fill-opacity": 0.85 }
+          filter: ["!=", ["get", "zone"], "outside"],
+          paint: {
+            "fill-color": ["case", ["==", ["get", "zone"], "outer"], "#b0b4b8", "#9aa0a6"],
+            "fill-opacity": ["case", ["==", ["get", "zone"], "outer"], 0.3, 0.85]
+          }
         });
         m.addLayer({
           id: "other-buildings-line", type: "line", source: "campus-buildings",

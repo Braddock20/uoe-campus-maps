@@ -71,10 +71,11 @@ class MainActivity : AppCompatActivity() {
             map.setMinZoomPreference(12.5)
             map.setMaxZoomPreference(20.0)
             // 4 km × 4 km map territory (see public/data/map-grid-config.json)
+            // Outer circle envelope (r=2300m around Clinic anchor)
             map.setLatLngBoundsForCameraTarget(
                 com.mapbox.mapboxsdk.geometry.LatLngBounds.from(
-                    0.5951642764210106, 35.32352727502382,
-                    0.5592316668229799, 35.28759272497618
+                    0.597859251534749, 35.326222299988615,
+                    0.5565367484652511, 35.284897700011385
                 )
             )
             map.cameraPosition = CameraPosition.Builder()

@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "generated": "2026-12-17T08:02:01Z",
+  "version": 2,
+  "generated": "2026-12-17T08:21:56Z",
   "anchor": {
     "id": "clinic",
     "name": "UoE Clinic / Dispensary",
@@ -76,7 +76,9 @@
           ]
         ]
       }
-    }
+    },
+    "superseded_by": "boundaries.two_circle",
+    "note": "Legacy 4km square retained for reference only"
   },
   "processing": {
     "buffer_m": 150.0,
@@ -548,19 +550,21 @@
       35.30556,
       0.577198
     ],
-    "initial_zoom": 13.2,
-    "min_zoom": 12.5,
+    "initial_zoom": 13.4,
+    "min_zoom": 12.8,
     "max_zoom": 20,
     "max_bounds": [
       [
-        35.28759272497618,
-        0.5592316668229799
+        35.284897700011385,
+        0.5565367484652511
       ],
       [
-        35.32352727502382,
-        0.5951642764210106
+        35.326222299988615,
+        0.597859251534749
       ]
-    ]
+    ],
+    "restrict_center_to_outer": true,
+    "outer_radius_m": 2300.0
   },
   "styles": [
     "standard",
@@ -569,5 +573,34 @@
     "satellite",
     "hybrid",
     "uoe"
-  ]
+  ],
+  "boundaries": {
+    "type": "two_circle",
+    "inner": {
+      "radius_m": 2000.0,
+      "role": "full_detail",
+      "description": "Primary campus territory \u2014 full buildings, paths, POIs, search",
+      "bbox": {
+        "west": 35.28759278261857,
+        "south": 0.5592316943176096,
+        "east": 35.323527217381425,
+        "north": 0.5951643056823904
+      }
+    },
+    "outer": {
+      "radius_m": 2300.0,
+      "role": "visual_continuation",
+      "margin_m": 300.0,
+      "description": "Satellite + major roads + sparse landmarks; no dense building load intent",
+      "bbox": {
+        "west": 35.284897700011385,
+        "south": 0.5565367484652511,
+        "east": 35.326222299988615,
+        "north": 0.597859251534749
+      }
+    },
+    "transition_m": 80.0,
+    "edge_fade_m": 120.0,
+    "show_dev_overlay_default": false
+  }
 }

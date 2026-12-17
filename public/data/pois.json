@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-16T10:23:41Z",
   "area": "University of Eldoret campus + 8km",
-  "count": 51,
+  "count": 50,
   "pois": [
     {
       "id": "gate-main",
@@ -14,7 +14,9 @@
       "lon": 35.3068,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 434.6
     },
     {
       "id": "gate-b",
@@ -27,7 +29,9 @@
       "lon": 35.3085,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 483.6
     },
     {
       "id": "gate-c",
@@ -40,7 +44,9 @@
       "lon": 35.3075,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 628.5
     },
     {
       "id": "library",
@@ -53,7 +59,9 @@
       "lon": 35.30615,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 378.9
     },
     {
       "id": "forestry-bldg",
@@ -66,7 +74,9 @@
       "lon": 35.3057,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 412.4
     },
     {
       "id": "school-business",
@@ -79,7 +89,9 @@
       "lon": 35.3038,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 387.4
     },
     {
       "id": "school-education",
@@ -92,7 +104,9 @@
       "lon": 35.305,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 427.8
     },
     {
       "id": "school-science",
@@ -105,7 +119,9 @@
       "lon": 35.3065,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 490.2
     },
     {
       "id": "maths-cs",
@@ -118,7 +134,9 @@
       "lon": 35.306,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 459.3
     },
     {
       "id": "chepkoilel-college",
@@ -131,7 +149,9 @@
       "lon": 35.3048,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 323.2
     },
     {
       "id": "admin",
@@ -144,7 +164,9 @@
       "lon": 35.3052,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 182.8
     },
     {
       "id": "hostel-a",
@@ -157,7 +179,9 @@
       "lon": 35.3055,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 256.3
     },
     {
       "id": "hostel-b",
@@ -170,7 +194,9 @@
       "lon": 35.30605,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 289.3
     },
     {
       "id": "hostel-c",
@@ -183,7 +209,9 @@
       "lon": 35.3058,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 180.3
     },
     {
       "id": "hostel-d",
@@ -196,7 +224,9 @@
       "lon": 35.30475,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 109.1
     },
     {
       "id": "hostel-e",
@@ -209,7 +239,9 @@
       "lon": 35.3052,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 40.1
     },
     {
       "id": "hostel-f",
@@ -222,7 +254,9 @@
       "lon": 35.3048,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 95.5
     },
     {
       "id": "hostel-g",
@@ -235,7 +269,9 @@
       "lon": 35.3055,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 89.1
     },
     {
       "id": "block-1",
@@ -248,7 +284,9 @@
       "lon": 35.3042,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 201.8
     },
     {
       "id": "block-2",
@@ -261,7 +299,9 @@
       "lon": 35.3045,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 204.3
     },
     {
       "id": "students-center",
@@ -274,7 +314,9 @@
       "lon": 35.304,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 265.0
     },
     {
       "id": "kerio-hall",
@@ -287,7 +329,9 @@
       "lon": 35.3045,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 396.2
     },
     {
       "id": "main-mess",
@@ -300,7 +344,9 @@
       "lon": 35.3045,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 223.2
     },
     {
       "id": "clinic",
@@ -313,7 +359,9 @@
       "lon": 35.3056,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 22.9
     },
     {
       "id": "equity-atm",
@@ -326,7 +374,9 @@
       "lon": 35.3064,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 221.3
     },
     {
       "id": "kcb-atm",
@@ -339,7 +389,9 @@
       "lon": 35.3046,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 109.1
     },
     {
       "id": "sports-pavilion",
@@ -352,7 +404,9 @@
       "lon": 35.307,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 208.5
     },
     {
       "id": "football-field",
@@ -365,7 +419,9 @@
       "lon": 35.308,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 307.9
     },
     {
       "id": "football-field-2",
@@ -378,7 +434,9 @@
       "lon": 35.308,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 272.5
     },
     {
       "id": "forestry-grounds",
@@ -391,7 +449,9 @@
       "lon": 35.3075,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 495.1
     },
     {
       "id": "arboretum",
@@ -404,7 +464,9 @@
       "lon": 35.312,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 894.2
     },
     {
       "id": "fish-farm",
@@ -417,7 +479,9 @@
       "lon": 35.31,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 761.0
     },
     {
       "id": "primary-school",
@@ -430,7 +494,9 @@
       "lon": 35.309,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 613.2
     },
     {
       "id": "met-station",
@@ -443,7 +509,9 @@
       "lon": 35.3035,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 377.9
     },
     {
       "id": "biotech-path",
@@ -456,7 +524,9 @@
       "lon": 35.3048,
       "campus": 1,
       "source": "aerial-satellite-2026-12",
-      "verified": true
+      "verified": true,
+      "zone": "inner",
+      "dist_m": 114.9
     },
     {
       "id": "node-14224732736",
@@ -475,7 +545,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 1000.7
     },
     {
       "id": "way-171569878",
@@ -494,7 +566,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 128.6
     },
     {
       "id": "way-295051324",
@@ -513,7 +587,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 635.2
     },
     {
       "id": "way-295051325",
@@ -532,7 +608,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 635.2
     },
     {
       "id": "way-295051337",
@@ -551,7 +629,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 132.4
     },
     {
       "id": "way-295051338",
@@ -570,7 +650,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 92.7
     },
     {
       "id": "way-295051339",
@@ -589,7 +671,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 135.5
     },
     {
       "id": "way-295051340",
@@ -608,7 +692,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 96.9
     },
     {
       "id": "way-295051341",
@@ -627,7 +713,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 69.2
     },
     {
       "id": "way-295051342",
@@ -646,7 +734,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 49.6
     },
     {
       "id": "way-295051345",
@@ -665,7 +755,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 4.2
     },
     {
       "id": "way-295051347",
@@ -684,7 +776,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 106.7
     },
     {
       "id": "way-295051353",
@@ -703,7 +797,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 80.8
     },
     {
       "id": "way-1004285390",
@@ -722,7 +818,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 389.5
     },
     {
       "id": "way-1004285391",
@@ -741,26 +839,9 @@
       "website": "",
       "opening_hours": "",
       "campus": 0,
-      "source": "OpenStreetMap"
-    },
-    {
-      "id": "way-1431024471",
-      "osm_type": "way",
-      "osm_id": "1431024471",
-      "name": "Equator Flowers Kenya Limited",
-      "display_name": "Equator Flowers Kenya Limited",
-      "category": "Services",
-      "subcategory": "",
-      "label": "Greenhouse",
-      "lat": 0.5669948312499999,
-      "lon": 35.32387316250001,
-      "address": "",
-      "city": "Eldoret",
-      "phone": "+254 20 2141 289",
-      "website": "https://www.sianroses.co.ke/equator.php",
-      "opening_hours": "",
-      "campus": 0,
-      "source": "OpenStreetMap"
+      "source": "OpenStreetMap",
+      "zone": "inner",
+      "dist_m": 365.8
     }
   ],
   "note": "Campus places refined from Google satellite aerial imagery + official UoE hostel list (A\u2013G, Blocks)."
