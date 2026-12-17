@@ -80,17 +80,17 @@ export const BASEMAPS: Basemap[] = [
   }
 ];
 
-export function buildStyle(basemap: Basemap) {
+export function buildStyle(basemap: Basemap): any {
   if (basemap.kind === "vector-canvas") {
     return {
-      version: 8 as const,
+      version: 8,
       name: basemap.label,
       glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
       sources: {},
       layers: [
         {
           id: "background",
-          type: "background" as const,
+          type: "background",
           paint: {
             "background-color": basemap.background || "#ebe6dc"
           }
@@ -100,19 +100,19 @@ export function buildStyle(basemap: Basemap) {
   }
 
   return {
-    version: 8 as const,
+    version: 8,
     name: basemap.label,
     glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
     sources: {
       basemap: {
-        type: "raster" as const,
+        type: "raster",
         tiles: basemap.tiles,
         tileSize: 256,
         maxzoom: basemap.maxzoom,
         attribution: basemap.attribution
       }
     },
-    layers: [{ id: "basemap", type: "raster" as const, source: "basemap" }]
+    layers: [{ id: "basemap", type: "raster", source: "basemap" }]
   };
 }
 
