@@ -36,8 +36,8 @@ export default function App() {
   const [destination, setDestination] = useState<string>("");
   const [gps, setGps] = useState<GpsState>({ status: "idle", position: null, message: "", method: null });
   const [categories, setCategories] = useState<string[]>([]);
-  const [basemapId, setBasemapId] = useState("osm");
-  const [showRoads, setShowRoads] = useState(false);
+  const [basemapId, setBasemapId] = useState("satellite");
+  const [showRoads, setShowRoads] = useState(true);
   const [showCampus, setShowCampus] = useState(true);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("Loading map data…");

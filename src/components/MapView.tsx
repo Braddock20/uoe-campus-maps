@@ -192,58 +192,94 @@ export default function MapView(props: MapViewProps) {
 
       if (!m.getSource("campus-buildings")) {
         m.addSource("campus-buildings", { type: "geojson", data: p.buildings });
+        // All buildings (surroundings) — visible from z13
         m.addLayer({
           id: "other-buildings-fill", type: "fill", source: "campus-buildings",
-          minzoom: 14,
+          minzoom: 13,
           filter: ["==", ["get", "campus"], 0],
-          paint: { "fill-color": "#e3e5e8", "fill-opacity": 0.9 }
+          paint: { "fill-color": "#9aa0a6", "fill-opacity": 0.85 }
         });
         m.addLayer({
           id: "other-buildings-line", type: "line", source: "campus-buildings",
-          minzoom: 16,
+          minzoom: 14,
           filter: ["==", ["get", "campus"], 0],
           layout: { "line-join": "round" },
-          paint: { "line-color": "#c9ccd1", "line-width": 0.8, "line-opacity": 0.8 }
+          paint: { "line-color": "#5f6368", "line-width": 0.7, "line-opacity": 0.9 }
         });
+        // Campus core buildings — stronger blue
         m.addLayer({
           id: "campus-buildings-fill", type: "fill", source: "campus-buildings",
+          minzoom: 13,
           filter: ["==", ["get", "campus"], 1],
-          paint: { "fill-color": "#d3e2f7", "fill-opacity": 0.95 }
+          paint: { "fill-color": "#8ab4f8", "fill-opacity": 0.95 }
         });
         m.addLayer({
           id: "campus-buildings-line", type: "line", source: "campus-buildings",
+          minzoom: 13,
           filter: ["==", ["get", "campus"], 1],
           layout: { "line-join": "round" },
-          paint: { "line-color": CAMPUS_STYLE.line, "line-width": 1.6, "line-opacity": 0.9 }
+          paint: { "line-color": "#1a73e8", "line-width": 1.4, "line-opacity": 1 }
         });
         m.addLayer({
           id: "campus-building-labels", type: "symbol", source: "campus-buildings",
-          minzoom: 16.2, filter: ["==", ["get", "campus"], 1],
+          minzoom: 15,
+          filter: ["all", ["==", ["get", "campus"], 1], ["!=", ["get", "name"], ""]],
           layout: {
-            "text-field": ["get", "label"],
+            "text-field": ["coalesce", ["get", "name"], ["get", "label"]],
             "text-font": ["Noto Sans Regular"],
-            "text-size": 10.5,
+            "text-size": 11,
             "text-allow-overlap": false,
             "text-optional": true
           },
-          paint: { "text-color": "#17356b", "text-halo-color": "#ffffff", "text-halo-width": 1.7 }
+          paint: { "text-color": "#0d47a1", "text-halo-color": "#ffffff", "text-halo-width": 2 }
         });
         m.addLayer({
           id: "campus-buildings-3d", type: "fill-extrusion", source: "campus-buildings",
-          minzoom: 17, filter: ["==", ["get", "campus"], 1], layout: {},
+          minzoom: 16, filter: ["==", ["get", "campus"], 1], layout: {},
           paint: {
-            "fill-extrusion-color": "#b8cfe9",
-            "fill-extrusion-height": ["*", ["coalesce", ["get", "levels"], 1], 7],
-            "fill-extrusion-opacity": 0.78,
+            "fill-extrusion-color": "#7baaf7",
+            "fill-extrusion-height": ["*", ["coalesce", ["get", "levels"], 1], 8],
+            "fill-extrusion-opacity": 0.85,
             "fill-extrusion-base": 0
           }
+        });
+      }
+
+      // Verified named facilities (gold outline)
+      if (!m.getSource("campus-verified")) {
+        m.addSource("campus-verified", {
+          type: "geojson",
+          data: "/data/campus-verified.geojson"
+        });
+        m.addLayer({
+          id: "verified-fill", type: "fill", source: "campus-verified",
+          minzoom: 14,
+          filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "fill-color": "#fbbc04", "fill-opacity": 0.35 }
+        });
+        m.addLayer({
+          id: "verified-line", type: "line", source: "campus-verified",
+          minzoom: 14,
+          filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "line-color": "#e37400", "line-width": 2.2 }
+        });
+        m.addLayer({
+          id: "verified-labels", type: "symbol", source: "campus-verified",
+          minzoom: 14.5,
+          layout: {
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Bold"],
+            "text-size": 12,
+            "text-optional": true
+          },
+          paint: { "text-color": "#b06000", "text-halo-color": "#fff", "text-halo-width": 2 }
         });
       }
 
       if (!m.getSource("campus-paths")) {
         m.addSource("campus-paths", { type: "geojson", data: p.paths });
         m.addLayer({
-          id: "campus-path-lines", type: "line", source: "campus-paths", minzoom: 15,
+          id: "campus-path-lines", type: "line", source: "campus-paths", minzoom: 13,
           layout: { "line-cap": "round", "line-join": "round" },
           paint: { "line-color": "#15803d", "line-width": 3, "line-opacity": 0.85, "line-dasharray": [1, 0] }
         });
@@ -364,6 +400,7 @@ export default function MapView(props: MapViewProps) {
     if (m.getLayer("road-labels")) m.setLayoutProperty("road-labels", "visibility", p.showRoads ? "visible" : "none");
     for (const id of ["campus-boundary-fill", "campus-boundary-line", "campus-buildings-fill",
                       "campus-buildings-line", "campus-buildings-3d", "campus-buildings-labels",
+                      "other-buildings-fill", "other-buildings-line", "verified-fill", "verified-line", "verified-labels",
                       "campus-path-lines"]) {
       if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", p.showCampus ? "visible" : "none");
     }
