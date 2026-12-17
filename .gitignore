@@ -6,3 +6,4 @@ dist
 .env.development.local
 data-cache/
 out/
+data-cache/
