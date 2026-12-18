@@ -255,12 +255,27 @@ export default function MapView(props: MapViewProps) {
             "fill-opacity": ["case", ["==", ["get", "zone"], "outer"], 0.4, 0.95]
           }
         });
+        // Nearby buildings outside the campus boundary remain visible at closer zooms,
+        // but use a quiet treatment so the campus core stays visually dominant.
+        m.addLayer({
+          id: "surrounding-buildings-fill", type: "fill", source: "campus-buildings",
+          minzoom: 14,
+          filter: ["==", ["get", "zone"], "outside"],
+          paint: { "fill-color": "#d8d2c8", "fill-opacity": 0.42 }
+        });
         m.addLayer({
           id: "other-buildings-line", type: "line", source: "campus-buildings",
           minzoom: 14,
           filter: ["==", ["get", "campus"], 0],
           layout: { "line-join": "round" },
           paint: { "line-color": "#5f6368", "line-width": 0.7, "line-opacity": 0.9 }
+        });
+        m.addLayer({
+          id: "surrounding-buildings-line", type: "line", source: "campus-buildings",
+          minzoom: 16,
+          filter: ["==", ["get", "zone"], "outside"],
+          layout: { "line-join": "round" },
+          paint: { "line-color": "#aaa39a", "line-width": 0.55, "line-opacity": 0.55 }
         });
         // Campus core buildings — stronger blue
         m.addLayer({
@@ -337,7 +352,37 @@ export default function MapView(props: MapViewProps) {
         m.addLayer({
           id: "campus-path-lines", type: "line", source: "campus-paths", minzoom: 13,
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#c4b8a5", "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 17, 2.4], "line-opacity": 0.9 }
+          paint: {
+            "line-color": ["match", ["get", "surface"], "paved", "#b69b73", "asphalt", "#9b8a72", "#c28b4b"],
+            "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 17, 2.8],
+            "line-opacity": 0.92
+          }
+        });
+        // A dashed overlay makes unpaved and informal walking connections readable
+        // against the clean canvas and satellite imagery.
+        m.addLayer({
+          id: "campus-dirt-path-lines", type: "line", source: "campus-paths", minzoom: 13,
+          filter: ["all", ["!=", ["get", "surface"], "paved"], ["!=", ["get", "surface"], "asphalt"]],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "#9a6a38",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1, 17, 2.1],
+            "line-dasharray": [1.2, 1.8],
+            "line-opacity": 0.9
+          }
+        });
+        m.addLayer({
+          id: "campus-path-labels", type: "symbol", source: "campus-paths", minzoom: 16,
+          filter: ["!=", ["get", "name"], ""],
+          layout: {
+            "symbol-placement": "line",
+            "text-field": ["get", "name"],
+            "text-font": ["Noto Sans Regular"],
+            "text-size": 10,
+            "text-max-angle": 35,
+            "text-optional": true
+          },
+          paint: { "text-color": "#755a3b", "text-halo-color": "#f5f2eb", "text-halo-width": 1.3 }
         });
       }
       
@@ -452,8 +497,9 @@ export default function MapView(props: MapViewProps) {
     if (m.getLayer("road-labels")) m.setLayoutProperty("road-labels", "visibility", p.showRoads ? "visible" : "none");
     for (const id of ["campus-boundary-fill", "campus-boundary-line", "campus-buildings-fill",
                       "campus-buildings-line", "campus-buildings-3d", "campus-buildings-labels",
-                      "other-buildings-fill", "other-buildings-line", "verified-fill", "verified-line", "verified-labels",
-                      "campus-path-lines"]) {
+                      "other-buildings-fill", "other-buildings-line", "surrounding-buildings-fill", "surrounding-buildings-line",
+                      "verified-fill", "verified-line", "verified-labels", "campus-path-lines", "campus-dirt-path-lines",
+                      "campus-path-labels"]) {
       if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", p.showCampus ? "visible" : "none");
     }
 

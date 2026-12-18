@@ -447,6 +447,13 @@ export default function App() {
             onViewportChange={onViewportChange}
             onBasemapChange={setBasemapId}
           />
+          <div className="map-legend" aria-label="Map legend">
+            <div className="legend-title">MAP KEY</div>
+            <div><span className="legend-swatch building" /> Buildings</div>
+            <div><span className="legend-swatch paved" /> Paved walk</div>
+            <div><span className="legend-swatch dirt" /> Dirt / informal path</div>
+            <div><span className="legend-swatch field" /> Sports & green areas</div>
+          </div>
           <div className="map-hint">University of Eldoret main campus · Chepkoilel</div>
           {pickMode && <div className="pick-banner">Tap the map to set your starting point</div>}
         </div>
