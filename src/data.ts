@@ -60,7 +60,17 @@ export async function loadPois(query: PoiQuery = {}): Promise<{ pois: Poi[]; sou
       const res = await fetch(p.toString(), { headers: { Accept: "application/json" } });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data?.features)) return { pois: data.features, source: "api" };
+        if (Array.isArray(data?.features)) {
+          // Keep the API's fresh OSM/community records, but do not discard the
+          // curated campus layer shipped with the app (hostels, schools, gates,
+          // and nearby places). The previous replacement behavior made the live
+          // map look much sparser than the project dataset.
+          const bundled = await loadStaticPois();
+          const merged = new Map<string, Poi>();
+          for (const item of bundled) merged.set(item.id, item);
+          for (const item of data.features as Poi[]) merged.set(item.id, item);
+          return { pois: Array.from(merged.values()), source: "api" };
+        }
       }
     } catch { /* fall through to the bundled dataset */ }
   }
